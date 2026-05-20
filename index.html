@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kosmos Malabares – Belgrano, Buenos Aires</title>
+<style>
+  /* ========================================
+     KOSMOS MALABARES — Demo Visual
+     Rubro: Circo / Malabares / Juguetes
+     Estilo: Lúdico, colorido, artesanal-moderno
+     ======================================== */
+
+  @import url('https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;600;700;900&display=swap');
+
+  :root {
+    /* ===== CAMBIAR COLORES ACÁ ===== */
+    --color-primario: #1a1a2e;
+    --color-acento1: #e94560;
+    --color-acento2: #f5a623;
+    --color-acento3: #4ecdc4;
+    --color-texto: #2d2d2d;
+    --color-fondo: #fdf6ec;
+    --color-card: #ffffff;
+    --radio: 16px;
+    --sombra: 0 8px 32px rgba(0,0,0,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    overflow-x: hidden;
+  }
+
+  /* ---- DEMO BANNER ---- */
+  .demo-banner {
+    background: var(--color-acento1);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    background: var(--color-primario);
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 36px;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+
+  .logo {
+    font-family: 'Righteous', cursive;
+    font-size: 1.5rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--color-acento2); }
+
+  nav { display: flex; align-items: center; gap: 28px; }
+
+  nav a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--color-acento2); }
+
+  .btn-wa-header {
+    background: var(--color-acento2);
+    color: #1a1a2e;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-wa-header:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(245,166,35,0.5); }
+
+  .hamburger { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; }
+  .hamburger span { display: block; width: 24px; height: 3px; background: #fff; border-radius: 3px; }
+
+  /* ---- HERO ---- */
+  .hero {
+    background: var(--color-primario);
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 5vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, rgba(78,205,196,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(233,69,96,0.18) 0%, transparent 55%),
+                radial-gradient(ellipse at 60% 10%, rgba(245,166,35,0.12) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    max-width: 640px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid var(--color-acento2);
+    color: var(--color-acento2);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 .accent { color: var(--color-acento2); }
+
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 500px;
+  }
+
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .btn-wa {
+    background: var(--color-acento2);
+    color: #1a1a2e;
+    padding: 16px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 6px 24px rgba(245,166,35,0.4);
+  }
+
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245,166,35,0.6); }
+
+  .btn-secondary {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.25);
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); }
+
+  /* Decoración hero */
+  .hero-shapes {
+    position: absolute;
+    right: 5vw;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    opacity: 0.85;
+  }
+
+  .shape-circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: conic-gradient(var(--color-acento2) 0deg, var(--color-acento3) 120deg, var(--color-acento1) 240deg, var(--color-acento2) 360deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    box-shadow: 0 0 80px rgba(78,205,196,0.3);
+    animation: spin-slow 20s linear infinite;
+  }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  /* ---- CONFIANZA ---- */
+  .section { padding: 80px 5vw; }
+  .section-title {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--color-primario);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: #666;
+    margin-bottom: 52px;
+    font-size: 1rem;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .confianza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .confianza-card {
+    background: var(--color-card);
+    border-radius: var(--radio);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: transform 0.2s;
+    border-top: 4px solid var(--color-acento2);
+  }
+
+  .confianza-card:hover { transform: translateY(-4px); }
+  .confianza-card:nth-child(2) { border-top-color: var(--color-acento1); }
+  .confianza-card:nth-child(3) { border-top-color: var(--color-acento3); }
+  .confianza-card:nth-child(4) { border-top-color: var(--color-primario); }
+
+  .confianza-icon { font-size: 2.5rem; margin-bottom: 14px; }
+  .confianza-card h3 { font-size: 1rem; font-weight: 900; color: var(--color-primario); margin-bottom: 8px; }
+  .confianza-card p { font-size: 0.88rem; color: #666; line-height: 1.6; }
+
+  /* ---- SOBRE EL NEGOCIO ---- */
+  .sobre {
+    background: var(--color-primario);
+    color: #fff;
+    padding: 80px 5vw;
+  }
+
+  .sobre-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .sobre h2 {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    color: var(--color-acento2);
+    margin-bottom: 20px;
+  }
+
+  .sobre p {
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 16px;
+  }
+
+  .sobre-visual {
+    background: conic-gradient(var(--color-acento2) 0%, var(--color-acento3) 33%, var(--color-acento1) 66%, var(--color-acento2) 100%);
+    border-radius: 24px;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+
+  /* ---- SERVICIOS ---- */
+  .servicios { background: #fff; }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .servicio-card {
+    background: var(--color-fondo);
+    border-radius: var(--radio);
+    padding: 28px 24px;
+    box-shadow: var(--sombra);
+    border-left: 5px solid var(--color-acento2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .servicio-card::after {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 100px; height: 100px;
+    background: var(--color-acento2);
+    opacity: 0.07;
+    border-radius: 50%;
+  }
+
+  .servicio-card:nth-child(2) { border-left-color: var(--color-acento1); }
+  .servicio-card:nth-child(2)::after { background: var(--color-acento1); }
+  .servicio-card:nth-child(3) { border-left-color: var(--color-acento3); }
+  .servicio-card:nth-child(3)::after { background: var(--color-acento3); }
+  .servicio-card:nth-child(4) { border-left-color: var(--color-primario); }
+  .servicio-card:nth-child(5) { border-left-color: var(--color-acento2); }
+  .servicio-card:nth-child(6) { border-left-color: var(--color-acento1); }
+
+  .servicio-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+
+  .servicio-emoji { font-size: 2rem; margin-bottom: 12px; }
+  .servicio-card h3 { font-size: 1.05rem; font-weight: 900; color: var(--color-primario); margin-bottom: 8px; }
+  .servicio-card p { font-size: 0.88rem; color: #666; line-height: 1.6; }
+
+  .demo-tag {
+    display: inline-block;
+    background: rgba(233,69,96,0.1);
+    color: var(--color-acento1);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---- RESEÑAS ---- */
+  .resenas { background: var(--color-fondo); }
+
+  .resenas-stars {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .stars-display { font-size: 2.5rem; letter-spacing: 4px; color: var(--color-acento2); }
+  .stars-info { font-size: 1rem; color: #666; margin-top: 6px; }
+  .stars-info strong { color: var(--color-primario); font-size: 1.4rem; }
+
+  .resenas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .resena-card {
+    background: #fff;
+    border-radius: var(--radio);
+    padding: 24px;
+    box-shadow: var(--sombra);
+  }
+
+  .resena-card .stars { color: var(--color-acento2); font-size: 1rem; margin-bottom: 10px; }
+  .resena-card p { font-size: 0.92rem; color: #444; line-height: 1.7; font-style: italic; margin-bottom: 14px; }
+  .resena-autor { font-weight: 700; font-size: 0.85rem; color: var(--color-primario); }
+
+  /* ---- UBICACIÓN Y HORARIOS ---- */
+  .info-section {
+    background: #fff;
+    padding: 80px 5vw;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .info-card {
+    background: var(--color-fondo);
+    border-radius: var(--radio);
+    padding: 36px 28px;
+    box-shadow: var(--sombra);
+  }
+
+  .info-card h3 {
+    font-family: 'Righteous', cursive;
+    font-size: 1.3rem;
+    color: var(--color-primario);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .horario-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    font-size: 0.92rem;
+  }
+
+  .horario-row:last-child { border-bottom: none; }
+  .horario-dia { font-weight: 700; color: var(--color-primario); }
+  .horario-hora { color: #555; }
+  .horario-cerrado { color: var(--color-acento1); font-weight: 700; }
+
+  .ubicacion-texto {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .btn-maps {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--color-primario);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-maps:hover { background: var(--color-acento1); transform: scale(1.03); }
+
+  /* ---- CTA FINAL ---- */
+  .cta-final {
+    background: linear-gradient(135deg, var(--color-acento1) 0%, #c0392b 100%);
+    padding: 80px 5vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '🎪';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.05;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cta-final h2 {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: #fff;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-final p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .btn-wa-big {
+    background: #fff;
+    color: var(--color-acento1);
+    padding: 18px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    position: relative;
+  }
+
+  .btn-wa-big:hover { transform: scale(1.05); box-shadow: 0 14px 40px rgba(0,0,0,0.35); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--color-primario);
+    color: rgba(255,255,255,0.7);
+    padding: 40px 5vw;
+    text-align: center;
+  }
+
+  footer .logo { justify-content: center; margin-bottom: 16px; font-size: 1.3rem; }
+  footer .footer-links { display: flex; gap: 20px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+  footer .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.9rem; }
+  footer .footer-links a:hover { color: var(--color-acento2); }
+  footer .demo-note {
+    background: rgba(233,69,96,0.15);
+    border: 1px solid rgba(233,69,96,0.3);
+    color: rgba(255,255,255,0.8);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-top: 20px;
+    display: inline-block;
+  }
+
+  .wa-flotante {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--color-acento2);
+    color: var(--color-primario);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(245,166,35,0.6);
+    z-index: 999;
+    animation: pulse-wa 2.5s ease-in-out infinite;
+    transition: transform 0.15s;
+  }
+
+  .wa-flotante:hover { transform: scale(1.1); }
+
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 6px 24px rgba(245,166,35,0.5); }
+    50% { box-shadow: 0 6px 40px rgba(245,166,35,0.9); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    header { top: 36px; }
+    nav { display: none; }
+    nav.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: var(--color-primario);
+      padding: 20px;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .hamburger { display: flex; }
+    .btn-wa-header { padding: 8px 12px; font-size: 0.8rem; }
+    .hero { min-height: auto; padding: 60px 5vw 50px; }
+    .hero-shapes { display: none; }
+    .sobre-inner { grid-template-columns: 1fr; gap: 30px; }
+    .sobre-visual { min-height: 200px; }
+    .info-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Fade-in animation */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ===== DEMO BANNER ===== -->
+<div class="demo-banner">
+  ⚠️ Esta es una demo visual de propuesta — No es el sitio oficial de Kosmos Malabares
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <a href="#" class="logo">🎪 <span>Kosmos</span> Malabares</a>
+
+  <nav id="nav">
+    <a href="#servicios">Productos</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <!-- ===== CAMBIAR NÚMERO DE TELÉFONO ACÁ ===== -->
+  <a href="tel:01147823071" class="btn-wa-header">
+    📞 Llamar
+  </a>
+
+  <button class="hamburger" onclick="toggleNav()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content fade-in">
+    <div class="hero-badge">✨ Belgrano, Buenos Aires</div>
+
+    <!-- ===== CAMBIAR FRASE PRINCIPAL ACÁ ===== -->
+    <h1>El arte del <span class="accent">movimiento</span> en tus manos</h1>
+
+    <p>
+      Malabares, artículos de circo, juguetes creativos y todo lo que necesitás
+      para aprender, jugar y sorprender. Con atención personalizada y los mejores
+      precios de la zona.
+    </p>
+
+    <div class="hero-btns">
+      <!-- ===== CAMBIAR NÚMERO DE TELÉFONO ACÁ ===== -->
+      <a href="tel:01147823071" class="btn-wa">
+        📞 Llamar al local
+      </a>
+      <a href="#servicios" class="btn-secondary">Ver productos →</a>
+    </div>
+  </div>
+
+  <div class="hero-shapes" aria-hidden="true">
+    <div class="shape-circle">🤹</div>
+  </div>
+</section>
+
+<!-- ===== CONFIANZA ===== -->
+<section class="section" id="confianza">
+  <h2 class="section-title fade-in">¿Por qué elegir Kosmos?</h2>
+  <p class="section-sub fade-in">Más de 46 reseñas lo avalan. Calidad, variedad y la mejor atención del barrio.</p>
+
+  <div class="confianza-grid fade-in">
+    <div class="confianza-card">
+      <div class="confianza-icon">⭐</div>
+      <h3>4.7 en Google Maps</h3>
+      <p>46 reseñas de clientes reales que confían en nuestros productos y atención.</p>
+    </div>
+    <div class="confianza-card">
+      <div class="confianza-icon">💰</div>
+      <h3>Descuento en efectivo</h3>
+      <p>Pagando en efectivo, accedés a un 20% de descuento en todos los productos.</p>
+    </div>
+    <div class="confianza-card">
+      <div class="confianza-icon">🎁</div>
+      <h3>Ideal para regalar</h3>
+      <p>Juguetes y artículos de circo para todas las edades. La opción perfecta para sorprender.</p>
+    </div>
+    <div class="confianza-card">
+      <div class="confianza-icon">📍</div>
+      <h3>En el corazón de Belgrano</h3>
+      <p>Galería Las Vegas, Av. Cabildo 2230. Fácil de llegar desde cualquier punto de la ciudad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE EL NEGOCIO ===== -->
+<section class="sobre">
+  <div class="sobre-inner">
+    <div class="fade-in">
+      <!-- ===== CAMBIAR TEXTO DE PRESENTACIÓN ACÁ ===== -->
+      <h2>Un universo circular</h2>
+      <p>
+        Kosmos Malabares es el lugar donde el juego se convierte en arte. Especializados en
+        artículos de circo, malabares y juguetes creativos, ofrecemos una variedad única
+        que no encontrás en cualquier lugar.
+      </p>
+      <p>
+        Con años de experiencia asesorando a principiantes y profesionales, nuestro local en
+        Galería Las Vegas se convirtió en un punto de referencia para artistas, familias y
+        curiosos de Buenos Aires.
+      </p>
+      <p>
+        <em>Este texto puede personalizarse con la historia real del negocio en la versión final.</em>
+      </p>
+    </div>
+    <div class="sobre-visual fade-in" aria-hidden="true">🎪</div>
+  </div>
+</section>
+
+<!-- ===== SERVICIOS / PRODUCTOS ===== -->
+<section class="section servicios" id="servicios">
+  <h2 class="section-title fade-in">Nuestros productos</h2>
+  <p class="section-sub fade-in">Artículos de circo, malabares y juguetes creativos. <span style="color:var(--color-acento1)">Algunos nombres son de muestra — editables en la versión final.</span></p>
+
+  <div class="servicios-grid fade-in">
+    <!-- ===== CAMBIAR PRODUCTOS ACÁ ===== -->
+    <div class="servicio-card">
+      <div class="servicio-emoji">🤹</div>
+      <h3>Artículos de Malabares</h3>
+      <p>Pelotas, clavas, aros, diábolos y más. Para todos los niveles, desde principiante hasta profesional.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-emoji">🔥</div>
+      <h3>Equipo de Circo</h3>
+      <p>Poi, staff, telas aéreas y accesorios de circo. Gran variedad de marcas y modelos.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-emoji">🌀</div>
+      <h3>Hula Hoops</h3>
+      <p>Fabricamos y vendemos hula hoops personalizados. Diferentes tamaños y colores.</p>
+      <span class="demo-tag">★ Producto destacado</span>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-emoji">🧸</div>
+      <h3>Juguetes Creativos</h3>
+      <p>Juguetes de calidad ideal para regalar. Opción perfecta para niños y adultos por igual.</p>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-emoji">🎨</div>
+      <h3>Accesorios y Decoración</h3>
+      <p>Complementos y accesorios para shows, fiestas y eventos. Consultá disponibilidad.</p>
+      <span class="demo-tag">Confirmar con el local</span>
+    </div>
+    <div class="servicio-card">
+      <div class="servicio-emoji">🎪</div>
+      <h3>Asesoramiento Personalizado</h3>
+      <p>No sabés qué llevar. El equipo te ayuda a elegir el producto ideal según tu nivel y objetivo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESEÑAS ===== -->
+<section class="section resenas" id="resenas">
+  <h2 class="section-title fade-in">Lo que dicen nuestros clientes</h2>
+
+  <div class="resenas-stars fade-in">
+    <div class="stars-display">★★★★★</div>
+    <p class="stars-info"><strong>4.7</strong> / 5 — Basado en 46 reseñas reales en Google Maps</p>
+  </div>
+
+  <div class="resenas-grid fade-in">
+    <!-- Reseñas basadas en comentarios reales de Google Maps -->
+    <div class="resena-card">
+      <div class="stars">★★★★★</div>
+      <p>"Excelente lugar. Muy buenos productos y muy buena atención y asesoramiento."</p>
+      <span class="resena-autor">— Cliente de Google Maps</span>
+    </div>
+    <div class="resena-card">
+      <div class="stars">★★★★★</div>
+      <p>"La mejor tienda de artículos de circo, malabares y demás. Excelentes precios y la mejor onda y atención."</p>
+      <span class="resena-autor">— Cliente de Google Maps</span>
+    </div>
+    <div class="resena-card">
+      <div class="stars">★★★★★</div>
+      <p>"Excelente atención y tuve el lujo de ver cómo armaban mis hulas. ¡Super recomendable!"</p>
+      <span class="resena-autor">— Cliente de Google Maps</span>
+    </div>
+    <div class="resena-card">
+      <div class="stars">★★★★★</div>
+      <p>"Los juguetes buenísimos. Toda la paciencia del mundo con los más chicos. ¡Encantó la atención en Belgrano!"</p>
+      <span class="resena-autor">— Cliente de Google Maps</span>
+    </div>
+    <div class="resena-card">
+      <div class="stars">★★★★★</div>
+      <p>"Gran variedad de artículos y excelente calidad. Muy buenos precios. Súper recomendable."</p>
+      <span class="resena-autor">— Cliente de Google Maps</span>
+    </div>
+    <div class="resena-card">
+      <div class="stars">★★★★★</div>
+      <p>"Excelente opción de regalo para niñes. Gran variedad de juguetes y excelente calidad."</p>
+      <span class="resena-autor">— Cliente de Google Maps</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UBICACIÓN Y HORARIOS ===== -->
+<section class="info-section" id="ubicacion">
+  <h2 class="section-title fade-in">Dónde encontrarnos</h2>
+  <p class="section-sub fade-in">Estamos en Belgrano, esperándote de martes a viernes.</p>
+
+  <div class="info-grid fade-in">
+    <div class="info-card">
+      <h3>📍 Ubicación</h3>
+      <!-- ===== CAMBIAR DIRECCIÓN ACÁ ===== -->
+      <p class="ubicacion-texto">
+        <strong>Av. Cabildo 2230, Local 110</strong><br>
+        Galería Las Vegas<br>
+        Belgrano, CABA
+      </p>
+      <!-- ===== CAMBIAR LINK DE GOOGLE MAPS ACÁ ===== -->
+      <a href="https://maps.google.com/?q=Av.+Cabildo+2230,+Buenos+Aires" target="_blank" class="btn-maps">
+        🗺️ Abrir en Google Maps
+      </a>
+    </div>
+
+    <div class="info-card">
+      <h3>🕐 Horarios</h3>
+      <!-- ===== CAMBIAR HORARIOS ACÁ ===== -->
+      <div class="horario-row">
+        <span class="horario-dia">Lunes</span>
+        <span class="horario-hora">13:30 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Martes</span>
+        <span class="horario-hora">13:30 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Miércoles</span>
+        <span class="horario-hora">13:30 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Jueves</span>
+        <span class="horario-hora">13:30 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Viernes</span>
+        <span class="horario-hora">13:30 – 19:00</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Sábado</span>
+        <span class="horario-cerrado">Cerrado</span>
+      </div>
+      <div class="horario-row">
+        <span class="horario-dia">Domingo</span>
+        <span class="horario-cerrado">Cerrado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta-final" id="contacto">
+  <h2>¿Listo para empezar a malabarear?</h2>
+  <p>Consultá por teléfono y recibí asesoramiento personalizado. Te ayudamos a elegir el producto ideal.</p>
+
+  <!-- ===== CAMBIAR NÚMERO DE TELÉFONO ACÁ ===== -->
+  <a href="tel:01147823071" class="btn-wa-big">
+    📞 Llamar: 011 4782-3071
+  </a>
+
+  <p style="margin-top:20px; font-size:0.85rem; color:rgba(255,255,255,0.65);">
+    📍 Av. Cabildo 2230 Local 110, Belgrano &nbsp;|&nbsp; ☎ 011 4782-3071
+  </p>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <a href="#" class="logo">🎪 <span>Kosmos</span> Malabares</a>
+
+  <div class="footer-links">
+    <a href="#servicios">Productos</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+    <!-- ===== CAMBIAR INSTAGRAM ACÁ ===== -->
+    <a href="https://www.facebook.com/kosmos.malabares" target="_blank">📘 Facebook</a>
+    <!-- ===== AGREGAR INSTAGRAM REAL ACÁ CUANDO ESTÉ DISPONIBLE ===== -->
+  </div>
+
+  <p style="font-size:0.85rem; margin-bottom:10px;">
+    📞 011 4782-3071 &nbsp;|&nbsp; Belgrano, Buenos Aires
+  </p>
+
+  <div class="demo-note">
+    ⚠️ Demo visual creada como propuesta. No es el sitio oficial del negocio.
+  </div>
+</footer>
+
+<!-- ===== BOTÓN FLOTANTE DE LLAMADA ===== -->
+<!-- ===== CAMBIAR NÚMERO ACÁ ===== -->
+<a href="tel:01147823071" class="wa-flotante" aria-label="Llamar">📞</a>
+
+<script>
+  // Menú mobile
+  function toggleNav() {
+    const nav = document.getElementById('nav');
+    nav.classList.toggle('open');
+  }
+
+  // Cerrar nav al hacer click en un link
+  document.querySelectorAll('#nav a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('nav').classList.remove('open');
+    });
+  });
+
+  // Fade in al hacer scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
